@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter from the Future</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #c3ecff, #ffcbf2);
+    overflow: hidden;
+    padding-top: 100px;
+  }
+
+  h1 {
+    font-size: 2.8em;
+    color: #555;
+    margin-bottom: 220px;
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    animation: floatGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatGlow {
+    0% { transform: translateY(0px); text-shadow: 0 2px 6px rgba(0,0,0,0.1); color: #555; }
+    50% { transform: translateY(-10px); text-shadow: 0 4px 12px rgba(0,0,0,0.2); color: #ff6edc; }
+    100% { transform: translateY(0px); text-shadow: 0 2px 6px rgba(0,0,0,0.1); color: #555; }
+  }
+
+  .envelope-container { text-align: center; cursor: pointer; position: relative; }
+
+  .envelope {
+    width: 260px;
+    height: 140px;
+    background: #fff;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    transition: transform 1s;
+    margin-bottom: 40px;
+  }
+
+  .flap {
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-bottom: 80px solid #fff;
+    position: absolute;
+    top: -80px;
+    left: 0;
+    border-radius: 20px;
+    transform-origin: top center;
+    transition: transform 1s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  .letter {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 340px;
+    display: none;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    color: #555;
+    line-height: 1.6;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    text-align: center;
+    min-height: 160px;
+  }
+
+  .open .flap { transform: rotateX(180deg); }
+
+  .particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity:0; }
+    50% { opacity:1; }
+    100% { transform: translateY(-500px) translateX(20px) scale(0.8); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Letter From The Future ✨</h1>
+
+<div class="envelope-container" onclick="openEnvelope()">
+  <div class="envelope">
+    <div class="flap"></div>
+  </div>
+  <div class="letter" id="letter"></div>
+</div>
+
+<!-- Use your local MP3 file here -->
+<audio id="bgMusic" loop>
+  <source src="ambient.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<div class="particles" id="particles"></div>
+
+<script>
+const letterText = [
+  "Dear Me,",
+  "Right now, you may feel nervous.",
+  "Everything is new, exciting, and full of possibilities.",
+  "Soon, you will find your people here, laugh endlessly, and grow in ways you can’t imagine.This is the beginning of memories you’ll treasure forever.",
+  "Welcome to the BernHardt family ❤️"
+];
+
+function openEnvelope() {
+  // Play local music
+  const music = document.getElementById('bgMusic');
+  music.volume = 0.3;
+  music.play();
+
+  document.querySelector('.envelope').classList.toggle('open');
+  const letter = document.getElementById('letter');
+  letter.style.display = 'block';
+  letter.innerHTML = '';
+
+  let index = 0;
+  function typeLine() {
+    if(index < letterText.length) {
+      const p = document.createElement('p');
+      p.textContent = letterText[index];
+      p.style.opacity = 0;
+      letter.appendChild(p);
+      let opacity = 0;
+      const fadeIn = setInterval(() => {
+        opacity += 0.02;
+        p.style.opacity = opacity;
+        if(opacity >= 1) clearInterval(fadeIn);
+      }, 20);
+      index++;
+      setTimeout(typeLine, 900);
+    } else {
+      startParticles();
+    }
+  }
+  typeLine();
+}
+
+function startParticles() {
+  const container = document.getElementById('particles');
+  for(let i=0;i<50;i++){
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = Math.random()*window.innerWidth + 'px';
+    p.style.bottom = Math.random()*200 + 'px';
+    p.style.width = (5+Math.random()*8) + 'px';
+    p.style.height = (5+Math.random()*8) + 'px';
+    p.style.backgroundColor = `rgba(255,255,255,${0.5+Math.random()*0.5})`;
+    p.style.animationDuration = (4+Math.random()*3) + 's';
+    container.appendChild(p);
+  }
+}
+</script>
+
+</body>
+</html>
